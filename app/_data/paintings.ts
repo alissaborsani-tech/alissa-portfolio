@@ -211,18 +211,6 @@ export async function getCurrentWork(): Promise<Painting[]> {
   );
 }
 
-/** First painting of each collection, used as the home-page link covers. */
-export async function getCollectionCovers(): Promise<
-  Record<string, StaticImageData>
-> {
-  const collections = await getCollections();
-  const covers: Record<string, StaticImageData> = {};
-  for (const collection of collections) {
-    const cover = collection.paintings[0];
-    if (cover) covers[collection.slug] = cover.image;
-  }
-  return covers;
-}
 
 /** The piece used as the textured background across the site. */
 export async function getBackgroundPainting(): Promise<StaticImageData | null> {

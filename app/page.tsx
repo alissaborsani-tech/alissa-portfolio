@@ -24,7 +24,10 @@ export default async function Home() {
           </p>
           <div className="mt-10">
             <SiteNav
-              collections={collections.map(({ slug, name }) => ({ slug, name }))}
+              collections={collections.map(({ slug, name }) => ({
+                slug,
+                name,
+              }))}
               variant="hero"
             />
           </div>
@@ -49,6 +52,7 @@ export default async function Home() {
                       src={cover}
                       alt={`${collection.name} cover painting`}
                       fill
+                      loading="eager"
                       sizes="(min-width: 640px) 50vw, 100vw"
                       className="object-cover transition-transform duration-500 group-hover:scale-105"
                     />
